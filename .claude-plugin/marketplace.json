@@ -1,0 +1,8 @@
+{
+  "name": "fast-3d-animation",
+  "description": "The fast-3D-animation skill: 3D animation videos in minutes instead of hours.",
+  "owner": { "name": "AI Adventurer", "url": "https://github.com/sanskarprajapati" },
+  "plugins": [
+    { "name": "fast-3d-animation", "source": "./", "description": "Make 3D animation videos and 3D scenes fast, with Blender's light at the speed of a game." }
+  ]
+}

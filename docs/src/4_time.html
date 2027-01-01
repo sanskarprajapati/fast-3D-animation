@@ -1,0 +1,9 @@
+<link rel="stylesheet" href="style.css"><script>
+// measured on a Mac with an M4 chip and 16 GB: seconds
+const M = { frames: 300, blender: 30, freeze: 284, film: 24 }, total = M.frames * M.blender, ours = M.freeze + M.film, h = total / 3600, W = 1472
+document.write(`<h1>The same 10 seconds of film: about ${h.toFixed(1)} hours, or about ${Math.round(ours / 60)} minutes</h1><p class="sub">The toy train film, 300 frames at 1920×1080, on a Mac with an M4 chip.</p>
+<svg width="${W}" height="330"><text x="0" y="24">Blender (Cycles)</text><rect x="0" y="40" width="${W}" height="76" rx="6" fill="#C9C7C3"/><text x="24" y="87" >300 frames × about ${M.blender} seconds</text>
+<text x="0" y="196">fast-3D-animation</text><rect x="0" y="212" width="${W * M.freeze / total}" height="76" fill="#111"/><rect x="${W * M.freeze / total}" y="212" width="${Math.max(5, W * M.film / total)}" height="76" fill="#E8930C"/>
+<text x="${W * ours / total + 28}" y="244"><tspan font-weight="700">Freeze once:</tspan> ${Math.floor(M.freeze / 60)} min ${Math.round(M.freeze % 60)} s</text><text x="${W * ours / total + 28}" y="278" ><tspan font-weight="700" fill="#B36D00">Record the film:</tspan> ${Math.round(M.film)} seconds</text></svg>
+<p class="sub" style="margin:10px 0 0;font-size:23px;max-width:1400px">The Blender time is one frame, the quickest of several runs (128 samples, denoiser on), times 300. The whole film was not rendered that way. Our time is from the slowest run; the quickest freeze took 3 minutes. Fewer samples would be quicker and grainier. Other scenes will give other numbers, so the skill can measure yours.</p>`)
+</script>

@@ -1,0 +1,12 @@
+<link rel="stylesheet" href="style.css"><h1>How game engines make a frame</h1><p class="sub">Unreal, Unity and three.js go the other way. They take every shape, built from triangles, and stamp it onto the picture.</p>
+<svg width="1472" height="470" viewBox="0 0 1472 470"><g fill="#F6F6F5" stroke="#111" stroke-width="3" stroke-linejoin="round" id="ball"></g>
+<text x="210" y="450" text-anchor="middle">1. a shape made of triangles</text><text x="736" y="450" text-anchor="middle">2. stamped onto the dots</text><text x="1262" y="450" text-anchor="middle">3. a quick guess at the light</text>
+<g id="grid"></g><g id="lit"></g><path d="M420 210H500M490 200l12 10l-12 10M946 210h80M1016 200l12 10l-12 10" fill="none" stroke="#111" stroke-width="4"/></svg>
+<p class="sub" style="margin:26px 0 0"><b>Very fast, but the light is simplified.</b> A graphics chip stamps millions of triangles in a few thousandths of a second. It doesn't follow light from wall to wall, so games add shortcuts for bounced light, and a quick scene can look flat.</p>
+<script>
+const P=(a,b,cx,r)=>[cx+r*Math.cos(a)*Math.cos(b),210+r*Math.sin(b)],n=7;let s='';for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a0=Math.PI*(1-i/n),a1=Math.PI*(1-(i+1)/n),b0=-Math.PI/2+Math.PI*j/n,b1=-Math.PI/2+Math.PI*(j+1)/n,q=[P(a0,b0,210,165),P(a1,b0,210,165),P(a1,b1,210,165),P(a0,b1,210,165)].map(x=>x.map(v=>v.toFixed(1)));s+=`<path d="M${q[0]}L${q[1]}L${q[2]}z"/><path d="M${q[0]}L${q[2]}L${q[3]}z"/>`}
+document.querySelector('#ball').innerHTML=s
+const cells=(cx,f)=>{let o='';const c=17,N=21;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const u=(x+.5)*2/N-1,v=(y+.5)*2/N-1,d=Math.hypot(u,v)*1.08;o+=`<rect x="${cx-N*c/2+x*c}" y="${210-N*c/2+y*c}" width="${c-1}" height="${c-1}" fill="${f(u*1.08,v*1.08,d)}"/>`}return o}
+document.querySelector('#grid').innerHTML=cells(736,(u,v,d)=>d<1?'#8C8984':'#EFEEEC')
+document.querySelector('#lit').innerHTML=cells(1262,(u,v,d)=>{if(d>=1)return'#EFEEEC';const l=Math.max(0,-.55*u-.6*v+.58*Math.sqrt(1-d*d)),g=Math.round(70+170*l);return`rgb(${g},${g-3},${g-8})`})
+</script>

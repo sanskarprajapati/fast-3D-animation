@@ -1,0 +1,10 @@
+{
+  "name": "fast-3d-animation",
+  "version": "1.0.0",
+  "description": "Make 3D animation videos and 3D scenes fast: Blender works out the light once, a browser plays the scene live and records it.",
+  "author": { "name": "AI Adventurer", "url": "https://github.com/sanskarprajapati" },
+  "homepage": "https://github.com/sanskarprajapati/fast-3D-animation",
+  "repository": "https://github.com/sanskarprajapati/fast-3D-animation",
+  "license": "MIT",
+  "keywords": ["3d", "animation", "blender", "threejs", "rendering", "video"]
+}

@@ -1,0 +1,11 @@
+<link rel="stylesheet" href="style.css"><h1>How Blender makes a frame</h1><p class="sub">Its realistic engine, Cycles, follows light. For every dot of the picture it sends out rays, lets them bounce around the room, and looks for the lamp.</p>
+<svg width="1472" height="600" viewBox="0 0 1472 600"><defs><marker id="a" markerWidth="5" markerHeight="5" viewBox="0 0 9 9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#E8930C"/></marker></defs>
+<path d="M520 40H1440V540H520" fill="#F6F6F5" stroke="#111" stroke-width="5"/><path d="M1440 120V300" stroke="#fff" stroke-width="9"/><path d="M1440 120V300" stroke="#E8930C" stroke-width="5"/><text x="1424" y="108" text-anchor="end">window</text>
+<circle cx="900" cy="450" r="88" fill="#D6D4D0" stroke="#111" stroke-width="4"/><rect x="1130" y="420" width="120" height="118" fill="#B9B6B1" stroke="#111" stroke-width="4"/>
+<rect x="36" y="262" width="110" height="76" rx="8" fill="#111"/><path d="M146 285l36-22v74l-36-22z" fill="#111"/><text x="36" y="374">camera</text>
+<path d="M330 150V450" stroke="#111" stroke-width="5"/><g stroke="#111" stroke-width="2">PIX</g><text x="330" y="488" text-anchor="middle">the picture, 2 million dots</text>
+<g fill="none" stroke="#E8930C" stroke-width="3.5" marker-end="url(#a)"><path d="M184 300L816 424"/><path d="M816 424L700 46"/><path d="M700 46L1126 430"/><path d="M1126 430L980 46"/><path d="M980 46L1434 200"/></g>
+<g fill="none" stroke="#E8930C" stroke-width="2" opacity=".45"><path d="M816 424L620 538L560 42"/><path d="M816 424L820 42L1040 536L1434 280"/><path d="M816 424L880 42L1110 536L1434 250"/></g>
+<text x="980" y="590" text-anchor="middle">each ray bounces again and again until it finds light</text></svg>
+<p class="sub" style="margin:26px 0 0"><b>Real light, but slow.</b> One ray gives a grainy dot, so it sends 100 or more for each. Then the next frame comes, and it starts from zero, even if only one small thing moved.</p>
+<script>document.querySelector('svg').innerHTML=document.querySelector('svg').innerHTML.replace('PIX',Array.from({length:11},(_,i)=>`<path d="M320 ${150+i*30}H340"/>`).join(''))</script>
